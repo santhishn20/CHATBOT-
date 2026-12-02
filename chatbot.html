@@ -18,36 +18,70 @@
       function ChatInput() {
         return (
           <>
-            <input placeholder="Type your message..." size="30" />
+            <input
+              placeholder="Type your message..." 
+              size="30"
+             />
             <button>Send</button>
           </>
         );
       }
 
-      function ChatMessage(props){
-        const message = props.message;
+      function ChatMessage({message,sender}){
+        //const message = props.message;
+        // const sender = props.sender;
+        //const {message, sender} = props;
+        /*
+        if(sender === "robot"){
+          return(
+            <div>
+            <img src = "robot.png" width="50" />
+            {message}
+            
+            </div>
+          );
+        }
+          */
         return(
           <div>
+          {sender === 'robot' &&
+           (<img src = "robot.png" width="50" /> )}
           {message}
-          <img src = "user.png" width="50" />
+          {sender === 'user' && 
+           (<img src = "user.png" width="50" /> )}
           </div>
         );
       }
 
-      const app = (
-        <>
+      function App(){
+         
+        return(
+          <>
           <ChatInput />
-          <ChatMessage  message="hello chatbot"/>
-          <ChatMessage message="HELLO how can I help you?"/>
-          <ChatMessage message="can you get todays date"/>
-          <ChatMessage message="yes today is 2024-06-05"/>
-          
-
+          <ChatMessage  
+            message="hello chatbot" 
+            sender = "user"
+          />
+          <ChatMessage 
+            message="HELLO how can I help you?" 
+            sender = "robot"
+          />
+          <ChatMessage 
+            message="can you get todays date" 
+            sender = "user"
+          />
+          <ChatMessage 
+            message="yes today is 2024-06-05"
+            sender = "robot"
+            />  
           </>
+
       );
+      }
+
 
       const container = document.querySelector(".js-container");
-      ReactDOM.createRoot(container).render(app);
+      ReactDOM.createRoot(container).render(<App />);
     </script>
   </body>
 </html>
